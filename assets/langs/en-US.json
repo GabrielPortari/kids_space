@@ -193,7 +193,12 @@
     "confirm_delete_message": "Are you sure you want to delete {name}?",
     "inherit_address_question": "Do you want to inherit the guardian's address?",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "consent_title": "Consent (LGPD)",
+    "consent_message": "To register the child, the legal guardian's consent is required for processing their data, including health data (allergies, medications and medical conditions), as required by Brazil's data protection law (LGPD).",
+    "consent_name_label": "Name of the legal guardian giving consent",
+    "consent_checkbox_label": "I declare that I have read and accept the processing of this child's data.",
+    "consent_required_error": "The legal guardian's consent is required to register the child."
   },
   "collaborators": {
     "created": "Collaborator registered successfully.",
