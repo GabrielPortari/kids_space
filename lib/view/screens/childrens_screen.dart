@@ -16,6 +16,7 @@ import 'package:kids_space/util/string_utils.dart';
 import 'package:kids_space/view/screens/profile_screen.dart';
 import 'package:kids_space/view/widgets/edit_entity_bottom_sheet.dart';
 import 'package:kids_space/view/widgets/skeleton_list.dart';
+import 'package:kids_space/view/widgets/child_consent_dialog.dart';
 
 class ChildrensScreen extends StatefulWidget {
   final bool onlyActive;
@@ -443,6 +444,9 @@ class _ChildrensScreenState extends State<ChildrensScreen> {
       if (addressRes == null || !mounted) return;
     }
 
+    final consentRes = await showChildConsentDialog(context);
+    if (consentRes == null || !consentRes.accepted || !mounted) return;
+
     final payload = <String, dynamic>{
       'name': personalRes['name']?.toString(),
       'email': personalRes['email']?.toString(),
@@ -451,6 +455,11 @@ class _ChildrensScreenState extends State<ChildrensScreen> {
       'birthDate': personalRes['birthDate']?.toString(),
       'companyId': companyId,
       'parents': [],
+      'consent': {
+        'accepted': consentRes.accepted,
+        'acceptedByName': consentRes.acceptedByName,
+        'termsVersion': '1.0',
+      },
     };
 
     if (inherit == false && addressRes != null) {

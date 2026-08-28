@@ -8,6 +8,7 @@ import 'package:kids_space/model/child.dart';
 import 'package:kids_space/model/user_type.dart';
 import 'package:kids_space/view/widgets/edit_entity_bottom_sheet.dart';
 import 'package:kids_space/view/widgets/profile_edit_helper.dart';
+import 'package:kids_space/view/widgets/child_consent_dialog.dart';
 import 'package:kids_space/model/collaborator.dart';
 import 'package:kids_space/model/company.dart';
 import 'package:kids_space/controller/company_controller.dart';
@@ -1122,6 +1123,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       if (addressRes == null) return;
     }
 
+    final consentRes = await showChildConsentDialog(
+      context,
+      initialName: parent.name,
+    );
+    if (consentRes == null || !consentRes.accepted) return;
+
     // Build payload for v2 API
     final Map<String, dynamic> payload = {
       'name': personalRes['name']?.toString(),
@@ -1130,6 +1137,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'contact': personalRes['phone']?.toString(),
       'parents': [parent.id],
       'companyId': parent.companyId,
+      'consent': {
+        'accepted': consentRes.accepted,
+        'acceptedByName': consentRes.acceptedByName,
+        'acceptedByParentId': parent.id,
+        'termsVersion': '1.0',
+      },
     };
 
     if (inherit == false && addressRes != null) {

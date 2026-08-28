@@ -193,7 +193,12 @@
     "confirm_delete_message": "Deseja realmente excluir {name}?",
     "inherit_address_question": "Deseja herdar o endereço do responsável?",
     "yes": "Sim",
-    "no": "Não"
+    "no": "Não",
+    "consent_title": "Consentimento (LGPD)",
+    "consent_message": "Para cadastrar a criança, é necessário o consentimento do responsável legal para o tratamento de seus dados, incluindo dados de saúde (alergias, medicamentos e condições médicas), conforme a LGPD.",
+    "consent_name_label": "Nome do responsável legal que está consentindo",
+    "consent_checkbox_label": "Declaro que li e aceito o tratamento dos dados desta criança.",
+    "consent_required_error": "É necessário o consentimento do responsável legal para cadastrar a criança."
   },
   "collaborators": {
     "created": "Colaborador cadastrado com sucesso.",
